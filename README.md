@@ -59,7 +59,7 @@
 
 ## Cloudflare Pages Deployment
 
-- **Live URL:** `https://rizan.pages.dev`
+- **Live URL:** `https://rizan-perfumes.pages.dev`
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
 - **Functions directory:** `functions/` (automatically serves `/api/chat`)
