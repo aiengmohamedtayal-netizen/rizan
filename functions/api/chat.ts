@@ -1,7 +1,7 @@
 /**
  * Serverless AI Chat Proxy (/api/chat)
- * Compatible with Vercel Functions (Web Standard Request/Response) and Edge runtimes.
- * Reads AI_API_KEY, AI_BASE_URL, and AI_MODEL strictly from server environment variables.
+ * Cloudflare Pages Function using standard Web Request/Response.
+ * Reads AI_API_KEY, AI_BASE_URL, and AI_MODEL strictly from context.env.
  */
 
 interface IncomingMessage {
@@ -14,6 +14,11 @@ interface ChatRequestBody {
   messages?: IncomingMessage[];
 }
 
+interface PagesContext {
+  request: Request;
+  env: Record<string, string | undefined>;
+}
+
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -24,23 +29,18 @@ function jsonResponse(body: unknown, status = 200): Response {
   });
 }
 
-function getEnv(key: string): string {
-  if (typeof process !== "undefined" && process.env) {
-    return (process.env[key] || "").trim();
-  }
-  return "";
-}
-
-export async function OPTIONS(): Promise<Response> {
+export async function onRequestOptions(): Promise<Response> {
   return new Response(null, { status: 204 });
 }
 
-export async function POST(request: Request): Promise<Response> {
-  const apiKey = getEnv("AI_API_KEY");
+export async function onRequestPost(context: PagesContext): Promise<Response> {
+  const apiKey = (context.env.AI_API_KEY || "").trim();
   const baseUrl = (
-    getEnv("AI_BASE_URL") || "https://backend.sovereigneg.com/v1"
+    (context.env.AI_BASE_URL || "").trim() ||
+    "https://backend.sovereigneg.com/v1"
   ).replace(/\/+$/, "");
-  const model = getEnv("AI_MODEL") || "SovereignEG/Qwen3.8-27B-FP8";
+  const model =
+    (context.env.AI_MODEL || "").trim() || "SovereignEG/Qwen3.8-27B-FP8";
 
   if (!apiKey) {
     return jsonResponse(
@@ -51,7 +51,7 @@ export async function POST(request: Request): Promise<Response> {
 
   let payload: ChatRequestBody;
   try {
-    payload = (await request.json()) as ChatRequestBody;
+    payload = (await context.request.json()) as ChatRequestBody;
   } catch {
     return jsonResponse({ error: "Invalid JSON body" }, 400);
   }
