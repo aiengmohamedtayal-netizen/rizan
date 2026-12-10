@@ -1,0 +1,691 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Fun Line Arabic";
+  src: url("/fonts/fun-line-arabic/Fun_Line_Arabic_DEMO_Bold_Italic.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_Thin.otf") format("opentype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_Thin Italic.otf") format("opentype");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_ExtraLight.otf") format("opentype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_ExtraLight Italic.otf") format("opentype");
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_ExtraLight.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_ExtraLight Italic.otf") format("opentype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_Light.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_Light Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_Light.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_Light Italic.otf") format("opentype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_Medium.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_Medium Italic.otf") format("opentype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_SemiBold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_SemiBold Italic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_Bold.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_Bold Italic.otf") format("opentype");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_ExtraBold.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Norsal";
+  src: url("/fonts/norsal/Norsal_ExtraBold Italic.otf") format("opentype");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "Norsal", "IBM Plex Sans Arabic", ui-sans-serif, system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Dark Mode — Deep Forest Charcoal */
+  --background: #0f1714;
+  --foreground: #f7f2ea;
+  --surface: #131d19;
+  --surface-subtle: #111a17;
+  --surface-elevated: #0f1714;
+  --card: #16231e;
+  --card-foreground: #f7f2ea;
+  --popover: #1a2923;
+  --popover-foreground: #f7f2ea;
+  --primary: #1b6b56;
+  --primary-hover: #145242;
+  --primary-foreground: #f7f2ea;
+  --secondary: #1e2e28;
+  --secondary-foreground: #eae0ce;
+  --muted: #1b2923;
+  --muted-foreground: #a6b8b0;
+  --accent: #18322a;
+  --accent-foreground: #eae0ce;
+  --gold: #eca43b;
+  --success: #59ae83;
+  --success-foreground: #e7f7ed;
+  --warning: #eca43b;
+  --warning-foreground: #fff5dd;
+  --destructive: #d36f6f;
+  --destructive-foreground: #fff0f0;
+  --info: #9ec9b8;
+  --info-foreground: #eaf7f2;
+  --border: rgba(234, 224, 206, 0.14);
+  --border-subtle: rgba(234, 224, 206, 0.09);
+  --input: #1e2e28;
+  --ring: #eca43b;
+
+  --chart-primary: #1b6b56;
+  --chart-positive: #59ae83;
+  --chart-axis: #a6b8b0;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --ease-flosy: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root:not(.dark) {
+  /* Light Mode (Default Storefront) — Warm Alabaster & Forest Emerald */
+  --background: #f7f2ea;
+  --foreground: #10261e;
+  --surface: #f2ebe0;
+  --surface-subtle: #f7f2ea;
+  --surface-elevated: #f7f2ea;
+  --card: #fbf8f2;
+  --card-foreground: #10261e;
+  --popover: #fbf8f2;
+  --popover-foreground: #10261e;
+  --primary: #145242;
+  --primary-hover: #11382d;
+  --primary-foreground: #f7f2ea;
+  --secondary: #eae0ce;
+  --secondary-foreground: #10261e;
+  --muted: #eae0ce;
+  --muted-foreground: #4c635a;
+  --accent: #eae0ce;
+  --accent-foreground: #145242;
+  --gold: #eca43b;
+  --success: #145242;
+  --success-foreground: #f7f2ea;
+  --warning: #f3e4c8;
+  --warning-foreground: #704c0c;
+  --destructive: #f5dddd;
+  --destructive-foreground: #813737;
+  --info: #e4efe9;
+  --info-foreground: #145242;
+  --border: #eae0ce;
+  --border-subtle: #eae0ce;
+  --input: #eae0ce;
+  --ring: #145242;
+
+  --chart-primary: #145242;
+  --chart-positive: #145242;
+  --chart-axis: #4c635a;
+}
+
+@theme inline {
+  --font-sans: "Norsal", "IBM Plex Sans Arabic", ui-sans-serif, system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    direction: rtl;
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+/* Brand Name Display Font */
+.font-brand-name {
+  font-family: "Fun Line Arabic", "Norsal", "IBM Plex Sans Arabic", sans-serif;
+  font-weight: 400;
+}
+
+/* RTL Finance & Numeric Helpers */
+.finance-numbers {
+  direction: ltr;
+  unicode-bidi: plaintext;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.02em;
+  font-family: "IBM Plex Sans Arabic", var(--font-sans);
+}
+
+.currency-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+.money-display {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  min-width: 0;
+  gap: 0.25rem;
+}
+
+/* Flosy Surfaces & Elevation */
+.finance-card {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 1px 2px rgba(16, 20, 26, 0.12), 0 8px 24px rgba(16, 20, 26, 0.04);
+}
+
+.finance-card-soft {
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.field-surface {
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--foreground);
+  transition: border-color 160ms var(--ease-flosy), background-color 160ms var(--ease-flosy);
+}
+
+.field-surface:focus,
+.field-surface:focus-within {
+  border-color: var(--ring);
+  outline: none;
+}
+
+.interactive-surface {
+  background: var(--surface-subtle);
+  transition: background-color 160ms var(--ease-flosy), border-color 160ms var(--ease-flosy),
+    transform 160ms var(--ease-flosy);
+}
+
+.interactive-surface:hover {
+  background: var(--secondary);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* Motion & Micro-interactions */
+.pressable {
+  transition: transform 160ms var(--ease-flosy), background-color 160ms var(--ease-flosy),
+    color 160ms var(--ease-flosy), border-color 160ms var(--ease-flosy),
+    opacity 160ms var(--ease-flosy);
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+@keyframes flosy-sheet-enter {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.sheet-enter {
+  animation: flosy-sheet-enter 250ms var(--ease-flosy) both;
+}
+
+@keyframes flosy-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes flosy-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.app-loading-logo {
+  animation: flosy-pulse 1.8s var(--ease-flosy) infinite;
+}
+
+.app-loading-orbit {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  position: relative;
+  animation: flosy-orbit 1s linear infinite;
+}
+
+.app-loading-orbit::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--success);
+}
+
+/* Layout & Navigation */
+.app-sidebar {
+  width: 258px;
+  background: var(--surface-elevated);
+  border-left: 1px solid var(--border-subtle);
+}
+
+.app-mobile-nav {
+  min-height: 4.25rem;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface-elevated);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* RTL Icons & Switch */
+.rtl-icon {
+  transform: scaleX(-1);
+}
+
+.rtl-switch-thumb[data-state="checked"] {
+  transform: translateX(-1.25rem);
+}
+
+.rtl-switch-thumb[data-state="unchecked"] {
+  transform: translateX(0);
+}
+
+@keyframes announcement-marquee-rtl {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.announcement-marquee {
+  overflow: hidden;
+  direction: ltr;
+}
+
+.announcement-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: announcement-marquee-rtl 32s linear infinite;
+}
+
+.announcement-marquee:hover .announcement-track {
+  animation-play-state: paused;
+}
+
+@keyframes chatbot-pulse {
+  50% {
+    transform: scale(0.55);
+    opacity: 0.5;
+  }
+}
+
+@keyframes chatbot-shine {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.chatbot-pulse {
+  animation: chatbot-pulse 1s ease-in-out infinite;
+}
+
+.chatbot-shimmer {
+  background: linear-gradient(
+      90deg,
+      var(--muted-foreground) 20%,
+      var(--foreground) 50%,
+      var(--muted-foreground) 80%
+    )
+    0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: chatbot-shine 1.4s linear infinite;
+}
+
+/* Springy Input Keyframes */
+@keyframes springy-drop {
+  0% {
+    transform: translateY(14px) rotate(-16deg) scale(0.5);
+    opacity: 0;
+    filter: blur(3px);
+  }
+  55% {
+    transform: translateY(-3px) rotate(4deg) scale(1.1);
+    opacity: 1;
+    filter: none;
+  }
+  80% {
+    transform: translateY(1px) rotate(-1deg) scale(0.98);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes springy-out {
+  to {
+    transform: translateY(-18px) rotate(20deg) scale(0.5);
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
+@keyframes springy-nope {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translateX(-4px) rotate(-8deg);
+  }
+  40% {
+    transform: translateX(4px) rotate(6deg);
+  }
+  60% {
+    transform: translateX(-2px);
+  }
+  80% {
+    transform: translateX(1px);
+  }
+}
+
+@keyframes springy-fly {
+  to {
+    transform: translateY(-28px) scale(0.6);
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+@keyframes springy-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.springy-ch {
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--foreground);
+  line-height: 24px;
+  font-kerning: none;
+  transform-origin: 50% 80%;
+  font-family: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+}
+
+.springy-ch.in {
+  animation: springy-drop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.springy-ch.out {
+  position: absolute;
+  top: 0;
+  animation: springy-out 0.34s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+
+.springy-ch.nope {
+  animation: springy-nope 0.46s ease both;
+  animation-delay: var(--d, 0ms);
+}
+
+.springy-ch.fly {
+  animation: springy-fly 0.42s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+.springy-caret.blink {
+  animation: springy-blink 1s steps(1) infinite;
+}
+
+/* Admin Odometer Rolling Drum Counter */
+.odo-wrap {
+  position: relative;
+}
+
+.odo-probe {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  visibility: hidden;
+  pointer-events: none;
+  line-height: 1.12;
+  white-space: pre;
+}
+
+.odo {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.12;
+}
+
+.odo-col {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  will-change: width, opacity;
+  -webkit-mask-image: linear-gradient(transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+.odo-dg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  line-height: 1.12;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.odo-sep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  line-height: 1.12;
+  will-change: width, opacity;
+}
+
+.odo-pre {
+  line-height: 1.12;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
