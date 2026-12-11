@@ -67,7 +67,7 @@ export function AdminPinGate({ onUnlock }: AdminPinGateProps) {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex items-center justify-center p-4">
+    <div className="min-h-[100dvh] bg-background text-foreground flex items-center justify-center p-4">
       <div className="w-full max-w-md finance-card p-7 sm:p-8 space-y-6">
         <div className="flex flex-col items-center text-center gap-3">
           <BrandLogo

@@ -62,15 +62,15 @@ export function InvoicePreviewDialog({
           <iframe
             title={`معاينة فاتورة ${order.orderNumber}`}
             srcDoc={invoiceHtml}
-            className="w-full h-[65vh] border-0 bg-[#F7F2EA]"
+            className="w-full h-[55dvh] sm:h-[65dvh] border-0 bg-[#F7F2EA]"
           />
         </div>
 
-        <div className="flex justify-end gap-2">
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
+        <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
+          <Button variant="outline" className="w-full sm:w-auto" onClick={() => onOpenChange(false)}>
             إغلاق
           </Button>
-          <Button onClick={handlePrintPdf} disabled={printing}>
+          <Button className="w-full sm:w-auto" onClick={handlePrintPdf} disabled={printing}>
             <Printer className="h-4 w-4" />
             <span>حفظ / طباعة PDF</span>
           </Button>

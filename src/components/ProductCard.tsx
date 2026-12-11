@@ -69,12 +69,12 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
         )}
 
-        <div className="absolute top-3 right-3 flex flex-wrap gap-1.5">
-          <Badge variant="secondary" className="backdrop-blur-md bg-card/85">
+        <div className="absolute top-2 right-2 sm:top-3 sm:right-3 flex flex-wrap gap-1 sm:gap-1.5 max-w-[calc(100%-3rem)]">
+          <Badge variant="secondary" className="backdrop-blur-md bg-card/85 text-[10px] sm:text-xs px-1.5 sm:px-2.5 py-0.5">
             {GENDER_LABELS[product.gender]}
           </Badge>
           {product.featured && (
-            <Badge variant="default" className="shadow-xs">
+            <Badge variant="default" className="shadow-xs text-[10px] sm:text-xs px-1.5 sm:px-2.5 py-0.5">
               مميز
             </Badge>
           )}
@@ -85,7 +85,7 @@ export function ProductCard({ product }: ProductCardProps) {
           onClick={handleToggleWishlist}
           aria-label={wishlisted ? "إزالة من المفضلة" : "إضافة للمفضلة"}
           className={cn(
-            "absolute top-3 left-3 h-8 w-8 rounded-full flex items-center justify-center backdrop-blur-md border transition-colors pressable cursor-pointer",
+            "absolute top-2 left-2 sm:top-3 sm:left-3 h-8 w-8 rounded-full flex items-center justify-center backdrop-blur-md border transition-colors pressable cursor-pointer",
             wishlisted
               ? "bg-card/95 border-destructive/40 text-destructive"
               : "bg-card/85 border-border text-muted-foreground hover:text-destructive"
@@ -95,64 +95,64 @@ export function ProductCard({ product }: ProductCardProps) {
         </button>
 
         {totalStock === 0 && (
-          <div className="absolute bottom-3 right-3">
-            <Badge variant="destructive" className="backdrop-blur-md">
+          <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3">
+            <Badge variant="destructive" className="backdrop-blur-md text-[10px] sm:text-xs">
               نفد المخزون
             </Badge>
           </div>
         )}
       </div>
 
-      <div className="p-4 flex flex-col flex-1 gap-2">
-        <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+      <div className="p-3 sm:p-4 flex flex-col flex-1 gap-1.5 sm:gap-2 min-w-0">
+        <div className="flex items-center justify-between gap-1.5 text-[11px] sm:text-xs text-muted-foreground min-w-0">
           <span className="truncate">{category?.name || "عطر فاخر"}</span>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {avgRating !== null && (
               <span className="inline-flex items-center gap-0.5 text-[#ECA43B] font-semibold finance-numbers text-[11px]">
                 <Star className="h-3 w-3 fill-current" />
                 {avgRating.toFixed(1)}
               </span>
             )}
-            <span className="finance-numbers text-[11px]">
+            <span className="finance-numbers text-[10px] sm:text-[11px] hidden min-[400px]:inline">
               {product.concentration}
             </span>
           </div>
         </div>
 
-        <div>
-          <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
+        <div className="min-w-0">
+          <h3 className="text-sm sm:text-base font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
             {product.name}
           </h3>
           {product.subtitle && (
-            <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">
+            <p className="text-[11px] sm:text-xs text-muted-foreground line-clamp-1 mt-0.5">
               {product.subtitle}
             </p>
           )}
         </div>
 
-        <div className="mt-auto pt-3 border-t border-border-subtle flex items-center justify-between gap-2">
-          <div className="flex flex-col">
-            <span className="text-[11px] text-muted-foreground">
+        <div className="mt-auto pt-2.5 sm:pt-3 border-t border-border-subtle flex items-center justify-between gap-1.5">
+          <div className="flex flex-col min-w-0">
+            <span className="text-[10px] sm:text-[11px] text-muted-foreground">
               {product.variants.length > 1 ? "يبدأ من" : "السعر"}
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 flex-wrap">
               <MoneyDisplay
                 amount={minPrice}
                 currency={config.currency}
-                className="text-base font-bold text-foreground"
+                className="text-sm sm:text-base font-bold text-foreground"
               />
               {firstCompare && firstCompare > minPrice && (
                 <MoneyDisplay
                   amount={firstCompare}
                   currency={config.currency}
                   strikethrough
-                  className="text-xs"
+                  className="text-[11px] sm:text-xs"
                 />
               )}
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">
+          <span className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-primary shrink-0">
             التفاصيل
             <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
           </span>

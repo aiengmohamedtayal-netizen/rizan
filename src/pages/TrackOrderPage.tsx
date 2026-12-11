@@ -201,6 +201,7 @@ export function TrackOrderPage() {
             <Search className="h-4 w-4 text-muted-foreground absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <Input
               value={inputValue}
+              autoComplete="off"
               onChange={(e) => {
                 setInputValue(e.target.value);
                 if (formError) setFormError("");
@@ -214,6 +215,7 @@ export function TrackOrderPage() {
             <Input
               type="tel"
               inputMode="tel"
+              autoComplete="tel"
               value={phoneInput}
               onChange={(e) => {
                 setPhoneInput(e.target.value);

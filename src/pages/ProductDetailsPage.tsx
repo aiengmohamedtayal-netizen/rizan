@@ -186,8 +186,8 @@ export function ProductDetailsPage() {
   const perf = product.performance;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-12">
-      <div className="flex items-center gap-2 text-xs text-muted-foreground">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 lg:pb-8 space-y-8 sm:space-y-12">
+      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
         <Link href="/shop" className="hover:text-foreground inline-flex items-center gap-1">
           <ArrowRight className="h-3.5 w-3.5" />
           <span>المتجر</span>
@@ -268,7 +268,7 @@ export function ProductDetailsPage() {
               )}
             </div>
 
-            <h1 className="text-3xl font-bold text-foreground">{product.name}</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold text-foreground leading-tight">{product.name}</h1>
             {product.subtitle && (
               <p className="text-base text-muted-foreground">{product.subtitle}</p>
             )}
@@ -332,7 +332,7 @@ export function ProductDetailsPage() {
                       setQuantity(1);
                     }}
                     className={cn(
-                      "rounded-xl p-3 border text-right pressable cursor-pointer transition-colors",
+                      "rounded-xl p-3 min-h-[44px] border text-right pressable cursor-pointer transition-colors",
                       isSelected
                         ? "border-primary bg-accent/60 text-foreground"
                         : "border-border bg-surface-subtle hover:bg-secondary/60 text-foreground",
@@ -360,7 +360,7 @@ export function ProductDetailsPage() {
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="h-8 w-8 rounded-lg flex items-center justify-center hover:bg-secondary pressable cursor-pointer"
+                  className="h-9 w-9 rounded-lg flex items-center justify-center hover:bg-secondary pressable cursor-pointer"
                   aria-label="تقليل الكمية"
                 >
                   <Minus className="h-4 w-4" />
@@ -377,7 +377,7 @@ export function ProductDetailsPage() {
                         : q + 1
                     )
                   }
-                  className="h-8 w-8 rounded-lg flex items-center justify-center hover:bg-secondary pressable cursor-pointer"
+                  className="h-9 w-9 rounded-lg flex items-center justify-center hover:bg-secondary pressable cursor-pointer"
                   aria-label="زيادة الكمية"
                 >
                   <Plus className="h-4 w-4" />
@@ -386,7 +386,7 @@ export function ProductDetailsPage() {
 
               <Button
                 size="lg"
-                className="flex-1"
+                className="flex-1 min-h-[44px]"
                 disabled={!activeVariant || activeVariant.stock <= 0}
                 onClick={handleAddToCart}
               >
@@ -517,7 +517,7 @@ export function ProductDetailsPage() {
               <h2 className="text-base font-bold text-foreground">الهرم العطري</h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="finance-card-soft p-3.5 space-y-2">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-info">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-info-foreground dark:text-info">
                     <Wind className="h-3.5 w-3.5" />
                     <span>افتتاحية العطر</span>
                   </div>
@@ -553,7 +553,7 @@ export function ProductDetailsPage() {
                 </div>
 
                 <div className="finance-card-soft p-3.5 space-y-2">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-warning">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-warning-foreground dark:text-[#ECA43B]">
                     <Flame className="h-3.5 w-3.5" />
                     <span>قاعدة العطر</span>
                   </div>
@@ -694,7 +694,7 @@ export function ProductDetailsPage() {
 
             <Button
               type="submit"
-              className="w-full"
+              className="w-full min-h-[44px]"
               disabled={submittingReview}
             >
               {submittingReview ? "جاري الإرسال..." : "إرسال التقييم"}
@@ -702,6 +702,35 @@ export function ProductDetailsPage() {
           </form>
         </div>
       </section>
+
+      {/* Thumb-friendly Sticky Mobile Add-to-Cart Bar */}
+      {activeVariant && (
+        <div className="lg:hidden fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom))] inset-x-0 z-30 bg-background/95 backdrop-blur-md border-t border-border px-4 py-2.5 shadow-lg">
+          <div className="max-w-md mx-auto flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-[11px] text-muted-foreground finance-numbers truncate">
+                {activeVariant.sizeLabel}
+              </div>
+              <MoneyDisplay
+                amount={activeVariant.price}
+                currency={config.currency}
+                className="text-base font-bold text-foreground"
+              />
+            </div>
+            <Button
+              size="lg"
+              className="flex-1 max-w-[220px] min-h-[44px]"
+              disabled={activeVariant.stock <= 0}
+              onClick={handleAddToCart}
+            >
+              <ShoppingBag className="h-4 w-4" />
+              <span>
+                {activeVariant.stock > 0 ? "أضف إلى السلة" : "نفد المخزون"}
+              </span>
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

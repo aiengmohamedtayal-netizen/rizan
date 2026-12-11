@@ -109,7 +109,7 @@ export function PerfumeQuizPage() {
       </div>
 
       {step <= 3 && (
-        <div className="finance-card p-6 sm:p-8 space-y-6 max-w-2xl mx-auto">
+        <div className="finance-card p-4 sm:p-8 space-y-6 max-w-2xl mx-auto">
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span>
               السؤال <span className="finance-numbers font-bold text-foreground">{step}</span> من{" "}
@@ -152,7 +152,7 @@ export function PerfumeQuizPage() {
                       setOccasion(opt.id);
                       setStep(2);
                     }}
-                    className="finance-card-soft p-4 text-right hover:border-primary transition-colors pressable cursor-pointer space-y-1"
+                    className="finance-card-soft p-4 min-h-[44px] text-right hover:border-primary transition-colors pressable cursor-pointer space-y-1"
                   >
                     <p className="font-bold text-sm text-foreground">{opt.title}</p>
                     <p className="text-xs text-muted-foreground">{opt.sub}</p>
@@ -186,7 +186,7 @@ export function PerfumeQuizPage() {
                       setFamily(opt.id);
                       setStep(3);
                     }}
-                    className="finance-card-soft p-4 text-right hover:border-primary transition-colors pressable cursor-pointer space-y-1"
+                    className="finance-card-soft p-4 min-h-[44px] text-right hover:border-primary transition-colors pressable cursor-pointer space-y-1"
                   >
                     <p className="font-bold text-sm text-foreground">{opt.title}</p>
                     <p className="text-xs text-muted-foreground">{opt.sub}</p>
@@ -222,7 +222,7 @@ export function PerfumeQuizPage() {
                       setIntensity(opt.id);
                       setStep(4);
                     }}
-                    className="finance-card-soft p-4 text-right hover:border-primary transition-colors pressable cursor-pointer space-y-1"
+                    className="finance-card-soft p-4 min-h-[44px] text-right hover:border-primary transition-colors pressable cursor-pointer space-y-1"
                   >
                     <p className="font-bold text-sm text-foreground">{opt.title}</p>
                     <p className="text-xs text-muted-foreground">{opt.sub}</p>
@@ -267,7 +267,7 @@ export function PerfumeQuizPage() {
               لا توجد عطور منشورة حالياً لعرض الترشيحات.
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
               {recommendations.map(({ product, matchPercent }) => (
                 <div key={product.id} className="space-y-2">
                   <div className="flex justify-center">

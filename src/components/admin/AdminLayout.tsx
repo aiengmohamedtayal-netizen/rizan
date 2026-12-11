@@ -62,7 +62,7 @@ export function AdminLayout({ children, onLock }: AdminLayoutProps) {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex pb-20 lg:pb-0">
+    <div className="min-h-[100dvh] bg-background text-foreground flex pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0">
       {/* Desktop Fixed Right Sidebar (258px) */}
       <aside className="hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:right-0 app-sidebar z-30">
         <div className="p-5 border-b border-border-subtle">
@@ -176,8 +176,8 @@ export function AdminLayout({ children, onLock }: AdminLayoutProps) {
       {/* Main Content Area (offset by 258px on desktop RTL) */}
       <div className="flex-1 lg:pr-[258px] min-w-0 flex flex-col">
         {/* Mobile Header */}
-        <header className="lg:hidden sticky top-0 z-30 bg-surface-elevated/90 backdrop-blur-md border-b border-border-subtle px-4 h-14 flex items-center justify-between">
-          <Link href="/admin">
+        <header className="lg:hidden sticky top-0 z-30 bg-surface-elevated/90 backdrop-blur-md border-b border-border-subtle px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
+          <Link href="/admin" className="min-w-0">
             <BrandLogo
               name={config.storeName}
               letter={config.logoLetter}
@@ -196,7 +196,7 @@ export function AdminLayout({ children, onLock }: AdminLayoutProps) {
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto overflow-x-hidden">
           {children}
         </main>
       </div>
@@ -217,7 +217,7 @@ export function AdminLayout({ children, onLock }: AdminLayoutProps) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] pressable",
+                  "flex flex-col items-center justify-center gap-1 min-h-[44px] py-1.5 rounded-xl text-[11px] pressable",
                   active ? "text-primary font-semibold" : "text-muted-foreground"
                 )}
               >
@@ -230,7 +230,7 @@ export function AdminLayout({ children, onLock }: AdminLayoutProps) {
           <button
             type="button"
             onClick={() => setMoreOpen(true)}
-            className="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] text-muted-foreground pressable cursor-pointer"
+            className="flex flex-col items-center justify-center gap-1 min-h-[44px] py-1.5 rounded-xl text-[11px] text-muted-foreground pressable cursor-pointer"
           >
             <Menu className="h-5 w-5" />
             <span>المزيد</span>

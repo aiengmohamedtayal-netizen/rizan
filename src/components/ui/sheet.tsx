@@ -40,11 +40,11 @@ const SheetContent = React.forwardRef<
       className={cn(
         "fixed z-50 flex flex-col bg-surface-elevated text-foreground shadow-2xl border-border",
         side === "left" &&
-          "inset-y-0 left-0 h-full w-full max-w-md border-r",
+          "inset-y-0 left-0 h-[100dvh] w-full max-w-md border-r",
         side === "right" &&
-          "inset-y-0 right-0 h-full w-full max-w-md border-l",
+          "inset-y-0 right-0 h-[100dvh] w-full max-w-md border-l",
         side === "bottom" &&
-          "inset-x-0 bottom-0 max-h-[85vh] rounded-t-2xl border-t sheet-enter pb-[env(safe-area-inset-bottom)]",
+          "inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto overscroll-contain rounded-t-2xl border-t sheet-enter pb-[max(1rem,env(safe-area-inset-bottom))]",
         className
       )}
       {...props}

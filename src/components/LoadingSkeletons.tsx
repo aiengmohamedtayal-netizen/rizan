@@ -1,7 +1,7 @@
 export function ProductGridSkeleton({ count = 4 }: { count?: number }) {
   return (
     <div
-      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+      className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"
       aria-label="جاري تحميل العطور"
     >
       {Array.from({ length: count }).map((_, idx) => (
@@ -26,7 +26,7 @@ export function ProductGridSkeleton({ count = 4 }: { count?: number }) {
 
 export function AdminPageSkeleton() {
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-6">
+    <div className="min-h-[100dvh] bg-background flex items-center justify-center p-6">
       <div className="w-full max-w-4xl space-y-6 animate-pulse">
         <div className="flex items-center justify-between">
           <div className="space-y-2">

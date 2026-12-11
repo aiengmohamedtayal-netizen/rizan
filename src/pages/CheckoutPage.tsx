@@ -290,7 +290,7 @@ export function CheckoutPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <form
           onSubmit={handleSubmit}
-          className="lg:col-span-7 finance-card p-6 space-y-5"
+          className="lg:col-span-7 finance-card p-4 sm:p-6 space-y-5"
         >
           <div className="flex items-center gap-2 pb-3 border-b border-border-subtle">
             <Truck className="h-5 w-5 text-primary" />
@@ -303,9 +303,11 @@ export function CheckoutPage() {
               <Input
                 id="fullName"
                 required
+                autoComplete="name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="مثال: أحمد محمود"
+                className="h-11"
               />
             </div>
 
@@ -316,13 +318,14 @@ export function CheckoutPage() {
                 required
                 type="tel"
                 inputMode="tel"
+                autoComplete="tel"
                 value={phone}
                 onChange={(e) => {
                   setPhone(e.target.value);
                   if (phoneError) setPhoneError("");
                 }}
                 placeholder="010 / 011 / 012 / 015..."
-                className="finance-numbers text-right"
+                className="finance-numbers text-right h-11"
               />
               {phoneError ? (
                 <p className="text-[11px] text-destructive">{phoneError}</p>
@@ -337,7 +340,7 @@ export function CheckoutPage() {
           <div className="space-y-2">
             <Label htmlFor="governorate">المحافظة *</Label>
             <Select value={governorate} onValueChange={setGovernorate}>
-              <SelectTrigger id="governorate" className="w-full">
+              <SelectTrigger id="governorate" className="w-full h-11">
                 <SelectValue placeholder="اختر المحافظة (27 محافظة مصرية)" />
               </SelectTrigger>
               <SelectContent>
@@ -355,6 +358,7 @@ export function CheckoutPage() {
             <Textarea
               id="address"
               required
+              autoComplete="street-address"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="المدينة / المنطقة، اسم الشارع، رقم العمارة، الدور، علامة مميزة..."
@@ -462,7 +466,7 @@ export function CheckoutPage() {
         </form>
 
         {/* Order Summary */}
-        <aside className="lg:col-span-5 finance-card p-6 space-y-5">
+        <aside className="lg:col-span-5 finance-card p-4 sm:p-6 space-y-5">
           <h2 className="text-base font-bold text-foreground pb-3 border-b border-border-subtle">
             ملخص الطلب
           </h2>
@@ -526,11 +530,14 @@ export function CheckoutPage() {
                   value={couponInput}
                   onChange={(e) => setCouponInput(e.target.value)}
                   placeholder="أدخل كود الخصم (مثال: RIZAN10)"
-                  className="finance-numbers text-right uppercase"
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  className="finance-numbers text-right uppercase h-11"
                 />
                 <Button
                   type="button"
                   variant="outline"
+                  className="h-11 px-4 shrink-0"
                   onClick={handleApplyCoupon}
                 >
                   تطبيق

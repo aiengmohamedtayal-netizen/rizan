@@ -47,7 +47,7 @@ export function HomePage() {
                 <span>{config.tagline || config.storeName}</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.2] text-foreground">
+              <h1 className="text-2xl min-[380px]:text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.3] sm:leading-[1.2] text-foreground">
                 {config.heroTitle}
               </h1>
 
@@ -104,7 +104,7 @@ export function HomePage() {
           {visibleCategories.length > 0 && (
             <Link
               href="/shop"
-              className="text-sm text-primary hover:underline inline-flex items-center gap-1"
+              className="text-sm text-primary hover:underline inline-flex items-center gap-1 shrink-0 whitespace-nowrap"
             >
               <span>عرض الكل</span>
               <ArrowLeft className="h-4 w-4" />
@@ -129,7 +129,7 @@ export function HomePage() {
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {visibleCategories.map((cat) => {
               const count = publishedProducts.filter(
                 (p) => p.categoryId === cat.id
@@ -138,7 +138,7 @@ export function HomePage() {
                 <Link
                   key={cat.id}
                   href={`/shop?category=${encodeURIComponent(cat.id)}`}
-                  className="finance-card p-5 pressable focus-ring hover:border-ring/60 transition-colors flex flex-col justify-between gap-3"
+                  className="finance-card p-3.5 sm:p-5 pressable focus-ring hover:border-ring/60 transition-colors flex flex-col justify-between gap-2.5 sm:gap-3"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
@@ -204,7 +204,7 @@ export function HomePage() {
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {showcaseProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

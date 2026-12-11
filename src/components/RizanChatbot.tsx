@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import {
   Sparkles,
   X,
@@ -449,6 +449,8 @@ function SpringPromptBox({
 
 export function RizanChatbot() {
   const { config, products, orders } = useStore();
+  const [location] = useLocation();
+  const isProductPage = location.startsWith("/product/");
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [statusKind, setStatusKind] = useState<"idle" | "think" | "done">("idle");
@@ -594,7 +596,14 @@ export function RizanChatbot() {
   return (
     <>
       {/* Floating Chat Launcher Button */}
-      <div className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50">
+      <div
+        className={cn(
+          "fixed lg:bottom-6 right-4 sm:right-6 z-50 transition-all",
+          isProductPage
+            ? "bottom-[calc(8.75rem+env(safe-area-inset-bottom))]"
+            : "bottom-[calc(4.75rem+env(safe-area-inset-bottom))]"
+        )}
+      >
         <AnimatePresence>
           {!open && (
             <motion.button
@@ -605,10 +614,10 @@ export function RizanChatbot() {
               transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
               onClick={() => setOpen(true)}
               title={`مساعد ${config.storeName}`}
-              className="h-14 w-14 rounded-full bg-primary text-primary-foreground hover:bg-[var(--primary-hover)] shadow-lg flex items-center justify-center pressable focus-ring cursor-pointer border border-[#ECA43B]/40"
+              className="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-primary text-primary-foreground hover:bg-[var(--primary-hover)] shadow-lg flex items-center justify-center pressable focus-ring cursor-pointer border border-[#ECA43B]/40"
               aria-label={`فتح مساعد ${config.storeName} الذكي`}
             >
-              <Sparkles className="h-6 w-6 text-[#ECA43B]" />
+              <Sparkles className="h-5 w-5 sm:h-6 sm:w-6 text-[#ECA43B]" />
             </motion.button>
           )}
         </AnimatePresence>
@@ -622,7 +631,7 @@ export function RizanChatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.96 }}
             transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
-            className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[400px] max-h-[78vh] h-[560px] finance-card flex flex-col overflow-hidden shadow-2xl"
+            className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] lg:bottom-6 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[400px] h-[min(560px,calc(100dvh-6.5rem-env(safe-area-inset-bottom)))] sm:h-[min(560px,calc(100dvh-3rem))] max-h-[calc(100dvh-6rem)] finance-card flex flex-col overflow-hidden shadow-2xl"
           >
             {/* Header */}
             <div className="px-4 py-3.5 bg-primary text-primary-foreground flex items-center justify-between gap-2 shrink-0">
@@ -666,7 +675,7 @@ export function RizanChatbot() {
             {/* Messages Thread */}
             <div
               ref={scrollRef}
-              className="flex-1 overflow-y-auto p-4 space-y-3 flex flex-col"
+              className="flex-1 overflow-y-auto overscroll-contain p-3.5 sm:p-4 space-y-3 flex flex-col"
               aria-live="polite"
             >
               {messages.map((msg) =>

@@ -257,7 +257,7 @@ export function ShopPage() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="ابحث باسم العطر أو النوتات العطرية..."
-                  className="pr-9"
+                  className="pr-9 h-11"
                 />
               </div>
 
@@ -354,19 +354,21 @@ export function ShopPage() {
             <div className="grid grid-cols-2 gap-2 sm:w-52 shrink-0">
               <Input
                 type="number"
+                inputMode="numeric"
                 min={0}
                 value={minPrice}
                 onChange={(e) => setMinPrice(e.target.value)}
                 placeholder={`من (${config.currency})`}
-                className="finance-numbers text-xs h-9"
+                className="finance-numbers text-xs h-10"
               />
               <Input
                 type="number"
+                inputMode="numeric"
                 min={0}
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
                 placeholder={`إلى (${config.currency})`}
-                className="finance-numbers text-xs h-9"
+                className="finance-numbers text-xs h-10"
               />
             </div>
           </div>
@@ -409,7 +411,7 @@ export function ShopPage() {
           </Button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {filteredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

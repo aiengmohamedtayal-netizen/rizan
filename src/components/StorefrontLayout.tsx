@@ -44,7 +44,7 @@ export function StorefrontLayout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground pb-20 lg:pb-0">
+    <div className="min-h-[100dvh] flex flex-col bg-background text-foreground pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0">
       {/* Animated Announcement Bar */}
       {config.announcementActive && config.announcementText && (
         <div
@@ -76,8 +76,8 @@ export function StorefrontLayout({ children }: { children: React.ReactNode }) {
 
       {/* Desktop & Mobile Top Header */}
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-md border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <Link href="/" className="focus-ring rounded-xl">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+          <Link href="/" className="focus-ring rounded-xl min-w-0">
             <BrandLogo
               name={config.storeName}
               tagline={config.tagline}
@@ -96,10 +96,11 @@ export function StorefrontLayout({ children }: { children: React.ReactNode }) {
           />
 
           {/* Actions */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <Button
               variant="ghost"
               size="icon"
+              className="h-10 w-10"
               onClick={toggleTheme}
               aria-label="تبديل الوضع الليلي والنهاري"
               title={theme === "dark" ? "الوضع النهاري" : "الوضع الليلي"}
@@ -115,14 +116,14 @@ export function StorefrontLayout({ children }: { children: React.ReactNode }) {
               asChild
               variant="ghost"
               size="icon"
-              className="relative"
+              className="relative h-10 w-10"
               aria-label="المفضلة"
               title="المفضلة"
             >
               <Link href="/wishlist">
                 <Heart className="h-4 w-4" />
                 {wishlist.length > 0 && (
-                  <span className="finance-numbers absolute -top-0.5 -left-0.5 h-4 min-w-4 px-1 rounded-full bg-primary text-primary-foreground text-[10px] flex items-center justify-center">
+                  <span className="finance-numbers absolute top-0.5 left-0.5 h-4 min-w-4 px-1 rounded-full bg-primary text-primary-foreground text-[10px] flex items-center justify-center">
                     {wishlist.length}
                   </span>
                 )}
@@ -132,7 +133,7 @@ export function StorefrontLayout({ children }: { children: React.ReactNode }) {
             <Button
               variant="outline"
               size="sm"
-              className="relative gap-2"
+              className="relative h-10 px-2.5 sm:px-3 gap-1.5 sm:gap-2"
               onClick={() => setCartOpen(true)}
             >
               <ShoppingBag className="h-4 w-4" />
@@ -304,7 +305,7 @@ export function StorefrontLayout({ children }: { children: React.ReactNode }) {
           <Link
             href="/"
             className={cn(
-              "flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] pressable",
+              "flex flex-col items-center justify-center gap-1 min-h-[44px] py-1.5 rounded-xl text-[11px] pressable",
               location === "/"
                 ? "text-primary font-semibold"
                 : "text-muted-foreground"
@@ -317,7 +318,7 @@ export function StorefrontLayout({ children }: { children: React.ReactNode }) {
           <Link
             href="/shop"
             className={cn(
-              "flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] pressable",
+              "flex flex-col items-center justify-center gap-1 min-h-[44px] py-1.5 rounded-xl text-[11px] pressable",
               location === "/shop"
                 ? "text-primary font-semibold"
                 : "text-muted-foreground"
@@ -330,21 +331,23 @@ export function StorefrontLayout({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => setCartOpen(true)}
-            className="relative flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] text-muted-foreground pressable cursor-pointer"
+            className="flex flex-col items-center justify-center gap-1 min-h-[44px] py-1.5 rounded-xl text-[11px] text-muted-foreground pressable cursor-pointer"
           >
-            <ShoppingBag className="h-5 w-5" />
+            <span className="relative inline-flex">
+              <ShoppingBag className="h-5 w-5" />
+              {cartCount > 0 && (
+                <span className="finance-numbers absolute -top-1.5 -left-2 h-4 min-w-4 px-1 rounded-full bg-primary text-primary-foreground text-[10px] flex items-center justify-center">
+                  {cartCount}
+                </span>
+              )}
+            </span>
             <span>السلة</span>
-            {cartCount > 0 && (
-              <span className="finance-numbers absolute top-1 left-5 h-4 min-w-4 px-1 rounded-full bg-primary text-primary-foreground text-[10px] flex items-center justify-center">
-                {cartCount}
-              </span>
-            )}
           </button>
 
           <button
             type="button"
             onClick={() => setMoreOpen(true)}
-            className="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] text-muted-foreground pressable cursor-pointer"
+            className="flex flex-col items-center justify-center gap-1 min-h-[44px] py-1.5 rounded-xl text-[11px] text-muted-foreground pressable cursor-pointer"
           >
             <Menu className="h-5 w-5" />
             <span>المزيد</span>

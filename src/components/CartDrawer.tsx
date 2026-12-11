@@ -166,7 +166,7 @@ export function CartDrawer() {
               </div>
             )}
 
-            <div className="flex-1 overflow-y-auto p-5 space-y-3">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-3">
               {cart.map((item) => (
                 <div
                   key={`${item.productId}_${item.variantId}`}
@@ -208,7 +208,7 @@ export function CartDrawer() {
                               item.quantity - 1
                             )
                           }
-                          className="h-7 w-7 rounded-md flex items-center justify-center hover:bg-secondary pressable cursor-pointer"
+                          className="h-9 w-9 rounded-md flex items-center justify-center hover:bg-secondary pressable cursor-pointer"
                           aria-label="تقليل الكمية"
                         >
                           <Minus className="h-3.5 w-3.5" />
@@ -225,7 +225,7 @@ export function CartDrawer() {
                               item.quantity + 1
                             )
                           }
-                          className="h-7 w-7 rounded-md flex items-center justify-center hover:bg-secondary pressable cursor-pointer"
+                          className="h-9 w-9 rounded-md flex items-center justify-center hover:bg-secondary pressable cursor-pointer"
                           aria-label="زيادة الكمية"
                         >
                           <Plus className="h-3.5 w-3.5" />
@@ -237,7 +237,7 @@ export function CartDrawer() {
                         onClick={() =>
                           removeFromCart(item.productId, item.variantId)
                         }
-                        className="p-1.5 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
+                        className="h-9 w-9 rounded-lg flex items-center justify-center text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
                         aria-label="إزالة من السلة"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -320,7 +320,7 @@ export function CartDrawer() {
               )}
             </div>
 
-            <div className="p-5 border-t border-border-subtle bg-surface space-y-3">
+            <div className="p-4 sm:p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-border-subtle bg-surface space-y-3">
               <div className="space-y-1.5 text-sm">
                 <div className="flex items-center justify-between text-muted-foreground">
                   <span>المجموع الفرعي</span>

@@ -237,7 +237,7 @@ export function AdminOrdersPage() {
       ) : (
         <div className="space-y-4">
           {filteredOrders.map((order) => (
-            <div key={order.id} className="finance-card p-5 space-y-4">
+            <div key={order.id} className="finance-card p-4 sm:p-5 space-y-4">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-border-subtle">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2.5 flex-wrap">
@@ -289,7 +289,7 @@ export function AdminOrdersPage() {
                       handleStatusChange(order.id, v as OrderStatus)
                     }
                   >
-                    <SelectTrigger className="w-40 h-9 text-xs">
+                    <SelectTrigger className="flex-1 sm:flex-none min-w-[140px] sm:w-40 h-9 text-xs">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
