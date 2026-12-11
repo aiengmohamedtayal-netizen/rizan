@@ -78,21 +78,15 @@ export function isValidEgyptianMobile(raw: string): boolean {
 }
 
 /**
- * Verifies order ownership using either full phone number or the last 4 digits.
+ * Verifies order ownership using the full normalized phone number.
  */
 export function verifyOrderPhone(inputRaw: string, orderPhoneRaw: string): boolean {
   const inputDigits = extractDigits(inputRaw);
-  const orderNorm = normalizeEgyptianPhone(orderPhoneRaw);
   const orderDigits = extractDigits(orderPhoneRaw);
-
-  if (inputDigits.length < 4 || orderDigits.length < 4) return false;
-
   const inputNorm = normalizeEgyptianPhone(inputRaw);
-  if (inputNorm === orderNorm || inputDigits === orderDigits) return true;
+  const orderNorm = normalizeEgyptianPhone(orderPhoneRaw);
 
-  // Match last 4 digits if customer entered 4 digits
-  if (inputDigits.length === 4) {
-    return orderDigits.endsWith(inputDigits);
-  }
-  return false;
+  if (inputNorm.length < 10 || orderNorm.length < 10) return false;
+
+  return inputNorm === orderNorm || inputDigits === orderDigits;
 }

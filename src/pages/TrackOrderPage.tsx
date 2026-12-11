@@ -161,9 +161,9 @@ export function TrackOrderPage() {
       setFormError("يرجى إدخال رقم الطلب أولاً (مثال: ORD-1001).");
       return;
     }
-    if (p.replace(/[^\d٠-٩]/g, "").length < 4) {
+    if (p.replace(/[^\d٠-٩]/g, "").length < 10) {
       setFormError(
-        "لحماية خصوصية بياناتك، يرجى إدخال رقم الهاتف المسجّل في الطلب أو آخر 4 أرقام منه."
+        "لحماية خصوصية بياناتك، يرجى إدخال رقم الموبايل الكامل المسجّل في الطلب."
       );
       return;
     }
@@ -187,7 +187,7 @@ export function TrackOrderPage() {
           تتبع حالة طلبك
         </h1>
         <p className="text-sm text-muted-foreground max-w-lg mx-auto">
-          أدخل رقم الطلب (مثال: <span className="finance-numbers">ORD-1001</span>) مع رقم الهاتف أو آخر 4 أرقام للتحقق الآمن من بياناتك وعرض الفاتورة.
+          أدخل رقم الطلب (مثال: <span className="finance-numbers">ORD-1001</span>) مع رقم الموبايل الكامل المسجّل عند الطلب للتحقق الآمن وعرض الفاتورة.
         </p>
       </div>
 
@@ -219,7 +219,7 @@ export function TrackOrderPage() {
                 setPhoneInput(e.target.value);
                 if (formError) setFormError("");
               }}
-              placeholder="رقم الهاتف أو آخر 4 أرقام"
+              placeholder="رقم الموبايل الكامل (01xxxxxxxxx)"
               className="pr-10 h-11 finance-numbers text-right"
             />
           </div>
@@ -259,7 +259,7 @@ export function TrackOrderPage() {
             <span className="finance-numbers font-semibold text-foreground">
               ORD-1001
             </span>
-            ) وتطابق رقم الهاتف المسجّل (أو آخر 4 أرقام منه) ثم حاول مرة أخرى.
+            ) وتطابق رقم الموبايل الكامل المسجّل في الطلب ثم حاول مرة أخرى.
           </p>
         </div>
       )}

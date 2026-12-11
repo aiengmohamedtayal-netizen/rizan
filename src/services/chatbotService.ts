@@ -25,26 +25,28 @@ export interface ChatbotReply {
   usedApi: boolean;
 }
 
-function buildSystemPrompt(ctx: ChatbotContextData): string {
+function buildStructuredStoreContext(ctx: ChatbotContextData) {
   const published = ctx.products.filter((p) => p.published);
-  const catalogLines = published.map((p) => {
-    const variants = p.variants
-      .map((v) => `${v.sizeLabel}: ${v.price} ${ctx.config.currency} (المخزون: ${v.stock})`)
-      .join(" | ");
-    const season = p.performance ? SEASON_LABELS[p.performance.season] : "طوال العام";
-    return `- ${p.name} (${p.concentration}، ${GENDER_LABELS[p.gender]}، موسم: ${season}) — ${variants}. النوتات: ${[
-      ...p.notes.top,
-      ...p.notes.heart,
-      ...p.notes.base,
-    ].join("، ")}`;
-  });
-
-  return `أنت مساعد عطور عربي فاخر وودود لمتجر "${ctx.config.storeName}" (${ctx.config.tagline}).
-أجب دائماً باللغة العربية بأسلوب أنيق ومختصر ومفيد، وبنص عربي طبيعي بدون رموز تنسيق مثل ** أو #.
-سياسة الشحن: تكلفة الشحن ${ctx.config.flatShippingRate} ${ctx.config.currency}، والشحن مجاني للطلبات فوق ${ctx.config.freeShippingThreshold} ${ctx.config.currency}. تغليف الهدية الفاخر متاح بـ ${ctx.config.giftWrapFee} ${ctx.config.currency}.
-العطور المتوفرة حالياً في المتجر:
-${catalogLines.join("\n") || "لا توجد عطور مضافة حالياً."}
-لا تخترع منتجات غير موجودة في القائمة أعلاه.`;
+  return {
+    storeName: ctx.config.storeName,
+    tagline: ctx.config.tagline,
+    currency: ctx.config.currency,
+    flatShippingRate: ctx.config.flatShippingRate,
+    freeShippingThreshold: ctx.config.freeShippingThreshold,
+    giftWrapFee: ctx.config.giftWrapFee,
+    products: published.slice(0, 30).map((p) => ({
+      name: p.name,
+      concentration: p.concentration,
+      gender: GENDER_LABELS[p.gender],
+      season: p.performance ? SEASON_LABELS[p.performance.season] : "طوال العام",
+      notes: [...p.notes.top, ...p.notes.heart, ...p.notes.base],
+      variants: p.variants.map((v) => ({
+        sizeLabel: v.sizeLabel,
+        price: v.price,
+        stock: v.stock,
+      })),
+    })),
+  };
 }
 
 function findReferencedProducts(
@@ -230,7 +232,7 @@ export async function askRizanAssistant(
   ctx: ChatbotContextData,
   signal?: AbortSignal
 ): Promise<ChatbotReply> {
-  const systemPrompt = buildSystemPrompt(ctx);
+  const storeContext = buildStructuredStoreContext(ctx);
 
   try {
     const res = await fetch("/api/chat", {
@@ -238,7 +240,7 @@ export async function askRizanAssistant(
       headers: { "Content-Type": "application/json" },
       signal,
       body: JSON.stringify({
-        systemPrompt,
+        storeContext,
         messages: [
           ...history.slice(-6).map((m) => ({
             role: m.role,

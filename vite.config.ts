@@ -40,15 +40,68 @@ function localAiChatProxy(env: Record<string, string>): Plugin {
             const parsed = JSON.parse(
               Buffer.concat(chunks).toString("utf-8")
             ) as {
-              systemPrompt?: string;
-              messages?: { role: string; content: string }[];
+              storeContext?: {
+                storeName?: string;
+                tagline?: string;
+                currency?: string;
+                flatShippingRate?: number;
+                freeShippingThreshold?: number;
+                giftWrapFee?: number;
+                products?: {
+                  name?: string;
+                  concentration?: string;
+                  gender?: string;
+                  season?: string;
+                  notes?: string[];
+                  variants?: { sizeLabel?: string; price?: number; stock?: number }[];
+                }[];
+              };
+              messages?: { role?: string; content?: string }[];
             };
             const messages = Array.isArray(parsed.messages)
-              ? parsed.messages.slice(-8)
+              ? parsed.messages
+                  .filter(
+                    (m): m is { role: "user" | "assistant"; content: string } =>
+                      Boolean(m) &&
+                      (m.role === "user" || m.role === "assistant") &&
+                      typeof m.content === "string" &&
+                      m.content.trim().length > 0
+                  )
+                  .slice(-8)
+                  .map((m) => ({
+                    role: m.role,
+                    content: m.content.trim().slice(0, 1500),
+                  }))
               : [];
-            const systemPrompt =
-              parsed.systemPrompt ||
-              "أنت مساعد عطور عربي فاخر وودود لمتجر ريزان.";
+
+            const ctx = parsed.storeContext;
+            const storeName = String(ctx?.storeName || "ريزان").slice(0, 40);
+            const tagline = String(ctx?.tagline || "لكل عطر قصة").slice(0, 60);
+            const currency = String(ctx?.currency || "ج.م").slice(0, 12);
+            const flatShipping = Number(ctx?.flatShippingRate ?? 60);
+            const freeThreshold = Number(ctx?.freeShippingThreshold ?? 1500);
+            const giftWrapFee = Number(ctx?.giftWrapFee ?? 50);
+            const catalogLines = (Array.isArray(ctx?.products) ? ctx.products.slice(0, 30) : [])
+              .map((p) => {
+                const name = String(p?.name || "").slice(0, 80);
+                if (!name) return "";
+                const variants = (Array.isArray(p?.variants) ? p.variants.slice(0, 6) : [])
+                  .map((v) => `${String(v?.sizeLabel || "")}: ${Number(v?.price ?? 0)} ${currency} (المخزون: ${Number(v?.stock ?? 0)})`)
+                  .join(" | ");
+                const notes = (Array.isArray(p?.notes) ? p.notes.slice(0, 12) : []).join("، ");
+                return `- ${name} (${String(p?.concentration || "Eau de Parfum")}، ${String(p?.gender || "للجنسين")}، موسم: ${String(p?.season || "طوال العام")}) — ${variants}${notes ? `. النوتات: ${notes}` : ""}`;
+              })
+              .filter(Boolean);
+
+            const systemPrompt = [
+              `أنت مساعد عطور عربي فاخر وودود لمتجر "${storeName}" (${tagline}).`,
+              `مهمتك الحصرية هي مساعدة عملاء المتجر في اختيار العطور المناسبة، شرح النوتات والثبات، وتوضيح الأسعار وسياسة الشحن وتغليف الهدايا.`,
+              `أجب دائماً باللغة العربية بأسلوب أنيق ومختصر ومفيد، وبنص عربي طبيعي بدون رموز تنسيق مثل ** أو #.`,
+              `سياسة الشحن: تكلفة الشحن ${flatShipping} ${currency}، والشحن مجاني للطلبات فوق ${freeThreshold} ${currency}. تغليف الهدية الفاخر متاح بـ ${giftWrapFee} ${currency}.`,
+              `العطور المتوفرة حالياً في المتجر:`,
+              catalogLines.length > 0 ? catalogLines.join("\n") : "لا توجد عطور مضافة حالياً.",
+              `لا تخترع منتجات غير موجودة في القائمة أعلاه.`,
+            ].join("\n");
 
             const bodyStr = JSON.stringify({
               model,
@@ -73,7 +126,7 @@ function localAiChatProxy(env: Record<string, string>): Plugin {
                   Authorization: `Bearer ${apiKey}`,
                   "Content-Length": Buffer.byteLength(bodyStr),
                 },
-                rejectUnauthorized: false,
+                rejectUnauthorized: process.env.ALLOW_INSECURE_TLS !== "true",
               },
               (upstreamRes) => {
                 const resChunks: Buffer[] = [];

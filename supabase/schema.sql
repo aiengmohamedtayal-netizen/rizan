@@ -513,7 +513,7 @@ CREATE TRIGGER trg_order_status_stock
   FOR EACH ROW
   EXECUTE FUNCTION public.handle_order_status_stock();
 
--- Public Order Tracking RPC (requires BOTH order_number AND phone or last 4 digits to protect customer PII)
+-- Public Order Tracking RPC (requires BOTH order_number AND full normalized phone number to protect customer PII)
 CREATE OR REPLACE FUNCTION public.track_order_public(
   p_order_number text,
   p_phone text
@@ -526,10 +526,21 @@ AS $$
 DECLARE
   v_ord public.orders%ROWTYPE;
   v_items jsonb;
-  v_input_digits text := regexp_replace(COALESCE(p_phone, ''), '\D', '', 'g');
+  v_input_digits text := regexp_replace(
+    translate(COALESCE(p_phone, ''), '٠١٢٣٤٥٦٧٨٩', '0123456789'),
+    '\D',
+    '',
+    'g'
+  );
   v_ord_digits text;
 BEGIN
-  IF length(v_input_digits) < 4 THEN
+  IF v_input_digits LIKE '0020%' THEN
+    v_input_digits := substr(v_input_digits, 4);
+  ELSIF v_input_digits LIKE '20%' AND length(v_input_digits) = 12 THEN
+    v_input_digits := substr(v_input_digits, 2);
+  END IF;
+
+  IF length(v_input_digits) < 10 THEN
     RETURN NULL;
   END IF;
 
@@ -543,13 +554,19 @@ BEGIN
     RETURN NULL;
   END IF;
 
-  v_ord_digits := regexp_replace(COALESCE(v_ord.customer_phone, ''), '\D', '', 'g');
+  v_ord_digits := regexp_replace(
+    translate(COALESCE(v_ord.customer_phone, ''), '٠١٢٣٤٥٦٧٨٩', '0123456789'),
+    '\D',
+    '',
+    'g'
+  );
+  IF v_ord_digits LIKE '0020%' THEN
+    v_ord_digits := substr(v_ord_digits, 4);
+  ELSIF v_ord_digits LIKE '20%' AND length(v_ord_digits) = 12 THEN
+    v_ord_digits := substr(v_ord_digits, 2);
+  END IF;
 
-  IF NOT (
-    v_ord_digits = v_input_digits
-    OR right(v_ord_digits, 10) = right(v_input_digits, 10)
-    OR (length(v_input_digits) = 4 AND right(v_ord_digits, 4) = v_input_digits)
-  ) THEN
+  IF v_ord_digits <> v_input_digits THEN
     RETURN NULL;
   END IF;
 
